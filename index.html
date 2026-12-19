@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Metaetiquetas para SEO y Redes Sociales (Open Graph) -->
+    <meta name="description" content="Aprende hebreo moderno y descubre el Taller de Yiddish con Carlos Sánchez Mora. Clases en línea que toman como referencia los niveles del Marco Común Europeo de Referencia para las Lenguas (MCER). Enfoque lingüístico, literario y cultural.">
+    <meta name="theme-color" content="#10243A">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://carlossan-dev.github.io/web-carlos-sanchez/">
+    <meta property="og:title" content="Carlos Sánchez Mora | Profesor de Hebreo y Traductor Literario">
+    <meta property="og:description" content="Clases de hebreo moderno y Taller de Yiddish. Modalidad 100% en línea, dirigido a estudiantes, universitarios, profesionales y público en general.">
+    <meta property="og:image" content="https://carlossan-dev.github.io/web-carlos-sanchez/assets/img/og-editorial.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Tarjeta para X / Twitter y otros mensajeros -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Carlos Sánchez Mora | Profesor de Hebreo y Traductor Literario">
+    <meta name="twitter:description" content="Clases de hebreo moderno y Taller de Yiddish. Modalidad 100% en línea.">
+    <meta name="twitter:image" content="https://carlossan-dev.github.io/web-carlos-sanchez/assets/img/og-editorial.jpg">
+
+    <link rel="canonical" href="https://carlossan-dev.github.io/web-carlos-sanchez/">
+
+    <!-- =====================================================================
+         PENDIENTE: URL DEFINITIVA (Open Graph y Canonical)
+         Cuando subas la página y tengas tu nueva URL (ej. https://tu-usuario.github.io/web-idioma-formacion/):
+         1. Sustituye https://TU-NUEVA-URL.COM/ por tu dirección real.
+         2. Quita las marcas de comentario de inicio y fin en ambas líneas.
+         ===================================================================== -->
+    <!-- <meta property="og:url" content="https://TU-NUEVA-URL.COM/"> -->
+    <!-- <link rel="canonical" href="https://TU-NUEVA-URL.COM/"> -->
+
+    <!-- Favicon tipográfico minimalista -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2310243A'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23B99A68' stroke-width='1.5'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia, serif' font-size='20' fill='%23F7F5F0'%3ECSM%3C/text%3E%3C/svg%3E">
+
+    <title>Carlos Sánchez Mora | Profesor de Hebreo y Traductor Literario</title>
+
+    <!-- =====================================================================
+         PENDIENTE: DATOS ESTRUCTURADOS SCHEMA.ORG (JSON-LD)
+         Cuando tengas tu nueva URL, haz estos 3 pasos antes de activar:
+         1. Reemplaza TODAS las apariciones de "https://TU-NUEVA-URL.COM/" por
+            tu dirección real (son 6 en total).
+         2. Si decides cambiar el correo, actualiza también "mailto:..." aquí
+            y en la sección de Contacto al final del HTML.
+         3. Quita la marca de comentario justo antes de <script> y la marca de
+            cierre justo después de </script>.
+         ===================================================================== -->
+    <!--
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Person",
+                "@id": "https://TU-NUEVA-URL.COM/#carlos-sanchez-mora",
+                "name": "Carlos Sánchez Mora",
+                "jobTitle": "Profesor de Hebreo y Traductor Literario",
+                "url": "https://TU-NUEVA-URL.COM/",
+                "email": "mailto:carsanchez925@gmail.com",
+                "knowsLanguage": ["es", "he", "yi"],
+                "knowsAbout": [
+                    "Lengua hebrea moderna",
+                    "Yiddish",
+                    "Traducción literaria",
+                    "Poesía hebrea moderna",
+                    "Docencia en ambientes abiertos y a distancia"
+                ],
+                "alumniOf": [
+                    {
+                        "@type": "CollegeOrUniversity",
+                        "name": "Universidad Nacional Autónoma de México (UNAM) — Facultad de Contaduría y Administración"
+                    },
+                    {
+                        "@type": "EducationalOrganization",
+                        "name": "Escuela Nacional de Lenguas, Lingüística y Traducción (ENALLT-UNAM)"
+                    }
+                ],
+                "award": "Primer lugar en el Concurso de Traducción de Poesía 1x1 (Periódico de Poesía de la UNAM, Casa del Lago y Círculo de Traductores)"
+            },
+            {
+                "@type": "Course",
+                "name": "Hebreo: Alef (א)",
+                "description": "Un curso introductorio para familiarizarte con el alfabeto, la pronunciación y las estructuras básicas de la lengua hebrea. Aprenderás a leer y escribir tus primeras palabras, ampliar tu vocabulario y utilizar expresiones sencillas en situaciones cotidianas.",
+                "educationalLevel": "Nivel A1 – Acceso (MCER)",
+                "inLanguage": "es",
+                "teaches": "Lengua hebrea moderna (Nivel A1)",
+                "provider": { "@id": "https://TU-NUEVA-URL.COM/#carlos-sanchez-mora" },
+                "hasCourseInstance": {
+                    "@type": "CourseInstance",
+                    "courseMode": "online"
+                }
+            },
+            {
+                "@type": "Course",
+                "name": "Hebreo: Bet (ב)",
+                "description": "Profundiza en el vocabulario, las conjugaciones y las estructuras gramaticales del hebreo moderno. Mediante diálogos, textos breves y actividades prácticas, desarrollarás mayor confianza para comunicarte en situaciones cotidianas.",
+                "educationalLevel": "Nivel A2 – Básico (MCER)",
+                "inLanguage": "es",
+                "teaches": "Lengua hebrea moderna (Nivel A2)",
+                "provider": { "@id": "https://TU-NUEVA-URL.COM/#carlos-sanchez-mora" },
+                "hasCourseInstance": {
+                    "@type": "CourseInstance",
+                    "courseMode": "online"
+                }
+            },
+            {
+                "@type": "Course",
+                "name": "Hebreo: Guimel (ג)",
+                "description": "Amplía tu vocabulario y fortalece tus conocimientos gramaticales mediante actividades de comprensión, expresión oral y escrita. También trabajarás con textos literarios, periodísticos y de interés general, ampliando tus recursos para comprender y expresar ideas en hebreo.",
+                "educationalLevel": "Nivel B1 – Intermedio (MCER)",
+                "inLanguage": "es",
+                "teaches": "Lengua hebrea moderna (Nivel B1)",
+                "provider": { "@id": "https://TU-NUEVA-URL.COM/#carlos-sanchez-mora" },
+                "hasCourseInstance": {
+                    "@type": "CourseInstance",
+                    "courseMode": "online"
+                }
+            },
+            {
+                "@type": "Course",
+                "name": "Taller de Yiddish",
+                "description": "Un taller introductorio para conocer los fundamentos del yiddish, su sistema de escritura, pronunciación y características lingüísticas. Una oportunidad para aproximarte a una lengua vinculada con una importante tradición literaria y cultural.",
+                "educationalLevel": "Taller introductorio (Requisito: Hebreo moderno, nivel A1 – Alef)",
+                "inLanguage": "es",
+                "teaches": "Fundamentos del yiddish",
+                "coursePrerequisites": "Conocimientos básicos de hebreo moderno (nivel A1 – Alef)",
+                "provider": { "@id": "https://TU-NUEVA-URL.COM/#carlos-sanchez-mora" },
+                "hasCourseInstance": {
+                    "@type": "CourseInstance",
+                    "courseMode": "online"
+                }
+            }
+        ]
+    }
+    </script>
+    -->
+
+    <!-- Sistema tipográfico editorial: EB Garamond + Source Sans 3 + Frank Ruhl Libre -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Frank+Ruhl+Libre:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Hoja de estilos local -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+    <a href="#inicio" class="skip-link">Saltar al contenido principal</a>
+
+    <!-- Navegación fija reorganizada -->
+    <header id="main-nav" class="site-nav">
+        <div class="container nav-inner">
+            <a href="#inicio" class="brand">CARLOS SÁNCHEZ MORA</a>
+
+            <nav class="nav-links" aria-label="Navegación principal">
+                <a href="#inicio" class="nav-link">Inicio</a>
+                <a href="#cursos" class="nav-link">Oferta Académica</a>
+                <a href="#metodologia" class="nav-link">Metodología</a>
+                <a href="#trayectoria" class="nav-link">Trayectoria</a>
+                <a href="#contacto" class="nav-cta">Contacto</a>
+            </nav>
+
+            <button id="mobile-btn" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <nav id="mobile-menu" class="mobile-menu" aria-label="Navegación móvil" aria-hidden="true">
+            <div class="mobile-menu-inner">
+                <a href="#inicio" class="mobile-link">Inicio</a>
+                <a href="#cursos" class="mobile-link">Oferta Académica</a>
+                <a href="#metodologia" class="mobile-link">Metodología</a>
+                <a href="#trayectoria" class="mobile-link">Trayectoria</a>
+                <a href="#contacto" class="mobile-link">Contacto</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- SECCIÓN 1: Inicio / Hero Banner optimizado above-the-fold -->
+        <section id="inicio" class="hero on-dark" aria-labelledby="inicio-titulo">
+            <img
+                class="hero-bg"
+                src="https://images.pexels.com/photos/18375509/pexels-photo-18375509.jpeg"
+                width="3000"
+                height="1990"
+                alt="Pila de libros abiertos con páginas en tonos marfil bajo luz natural"
+                fetchpriority="high"
+                decoding="async">
+
+            <div class="hero-overlay" aria-hidden="true"></div>
+
+            <div class="container">
+                <div class="hero-content reveal is-visible">
+                    <div class="hero-accent-line" aria-hidden="true"></div>
+
+                    <h1 id="inicio-titulo" class="hero-title">
+                        Hebreo moderno: el encuentro entre lengua y cultura
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        Comprende y comunícate en hebreo desde cero hasta nivel intermedio, integrando lengua, literatura y cultura.
+                    </p>
+
+                    <p class="hero-description">
+                        Dirigido a estudiantes, universitarios, profesionales y público en general. Progresión basada en el MCER, con acompañamiento adaptado a tus objetivos.
+                    </p>
+
+                    <p class="hero-modality">
+                        Clases 100 % en línea, en modalidad individual o en grupos reducidos.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#contacto" class="btn btn-primary">
+                            Consultar horarios y disponibilidad
+                        </a>
+                        <a href="#cursos" class="btn btn-ghost-light">
+                            Ver oferta académica
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-bottom-bar">
+                    <span class="hero-glyphs" lang="he" dir="rtl" aria-hidden="true">א · ב · ג</span>
+                    <span>
+                        Fotografía:
+                        <a href="https://www.pexels.com/es-es/foto/ciudad-punto-de-referencia-ramas-arbol-18375509/"
+                           target="_blank"
+                           rel="noopener noreferrer">Jul L. G / Pexels</a>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: Oferta Académica -->
+        <section id="cursos" class="courses paper-band" aria-labelledby="cursos-titulo">
+            <div class="container">
+                <div class="section-head reveal">
+                    <h2 id="cursos-titulo" class="section-title">Oferta Académica (En Línea)</h2>
+                    <div class="section-rule"></div>
+                    <p class="courses-intro-lead">
+                        Aprende hebreo moderno a tu propio ritmo, desarrollando gradualmente tus habilidades para escuchar, hablar, leer y escribir en la lengua.
+                    </p>
+                    <p class="courses-intro-body">
+                        Los cursos están organizados por niveles y toman como referencia el Marco Común Europeo de Referencia para las Lenguas (MCER). Combinan el aprendizaje de la gramática y el vocabulario con actividades prácticas que te permiten utilizar el idioma en distintas situaciones comunicativas. Las clases se imparten en línea, en modalidad individual o en grupos reducidos.
+                    </p>
+                </div>
+
+                <!-- Ruta progresiva de hebreo moderno (3 tarjetas compactas con acordeón) -->
+                <div class="courses-group-header courses-group-header--hebrew reveal">
+                    <span class="courses-group-eyebrow">Ruta progresiva · Hebreo moderno (A1 – B1)</span>
+                    <span class="courses-group-rule" aria-hidden="true"></span>
+                </div>
+
+                <div class="courses-grid">
+                    <!-- Hebreo: Alef (א) -->
+                    <article class="course-card course-card--alef reveal">
+                        <div class="course-banner course-banner--alef">
+                            <div>
+                                <div class="course-meta">
+                                    <span class="course-level">NIVEL A1 – ACCESO</span>
+                                </div>
+                                <h3 class="course-title">Hebreo: Alef (<span class="hebrew-text" lang="he" dir="rtl">א</span>)</h3>
+                            </div>
+                            <span class="course-glyph" lang="he" dir="rtl" aria-hidden="true">א</span>
+                        </div>
+
+                        <div class="course-body">
+                            <p class="course-tagline">Comienza desde cero y descubre los fundamentos del hebreo moderno.</p>
+                            <p class="course-description">
+                                Un curso introductorio para familiarizarte con el alfabeto, la pronunciación y las estructuras básicas de la lengua hebrea. Aprenderás a leer y escribir tus primeras palabras, ampliar tu vocabulario y utilizar expresiones sencillas en situaciones cotidianas.
+                            </p>
+
+                            <div class="course-accordion">
+                                <button type="button"
+                                        id="accordion-btn-alef"
+                                        class="accordion-trigger"
+                                        aria-expanded="false"
+                                        aria-controls="accordion-panel-alef">
+                                    <span>Ver habilidades y requisitos</span>
+                                    <span class="accordion-sign" aria-hidden="true">+</span>
+                                </button>
+                                <div id="accordion-panel-alef"
+                                     class="accordion-panel"
+                                     role="region"
+                                     aria-labelledby="accordion-btn-alef"
+                                     aria-hidden="true">
+                                    <div class="accordion-panel-inner">
+                                        <div class="course-outcomes">
+                                            <p class="course-outcomes-title">Al finalizar, habrás desarrollado las bases para:</p>
+                                            <ul class="editorial-list">
+                                                <li>Reconocer y escribir el alfabeto hebreo.</li>
+                                                <li>Leer palabras y oraciones sencillas.</li>
+                                                <li>Presentarte e intercambiar información personal.</li>
+                                                <li>Comprender y utilizar expresiones básicas.</li>
+                                            </ul>
+                                        </div>
+                                        <p class="course-note">No necesitas conocimientos previos.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="course-action">
+                                <a href="#contacto"
+                                   class="course-link"
+                                   data-course="Hebreo: Alef (Nivel A1)"
+                                   aria-label="Consultar horarios Nivel A1 — Hebreo: Alef">
+                                    Consultar horarios Nivel A1
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Hebreo: Bet (ב) -->
+                    <article class="course-card course-card--bet reveal delay-1">
+                        <div class="course-banner course-banner--bet">
+                            <div>
+                                <div class="course-meta">
+                                    <span class="course-level">NIVEL A2 – BÁSICO</span>
+                                </div>
+                                <h3 class="course-title">Hebreo: Bet (<span class="hebrew-text" lang="he" dir="rtl">ב</span>)</h3>
+                            </div>
+                            <span class="course-glyph" lang="he" dir="rtl" aria-hidden="true">ב</span>
+                        </div>
+
+                        <div class="course-body">
+                            <p class="course-tagline">Consolida tus conocimientos y amplía tus posibilidades de comunicación.</p>
+                            <p class="course-description">
+                                Profundiza en el vocabulario, las conjugaciones y las estructuras gramaticales del hebreo moderno. Mediante diálogos, textos breves y actividades prácticas, desarrollarás mayor confianza para comunicarte en situaciones cotidianas.
+                            </p>
+
+                            <div class="course-accordion">
+                                <button type="button"
+                                        id="accordion-btn-bet"
+                                        class="accordion-trigger"
+                                        aria-expanded="false"
+                                        aria-controls="accordion-panel-bet">
+                                    <span>Ver habilidades y requisitos</span>
+                                    <span class="accordion-sign" aria-hidden="true">+</span>
+                                </button>
+                                <div id="accordion-panel-bet"
+                                     class="accordion-panel"
+                                     role="region"
+                                     aria-labelledby="accordion-btn-bet"
+                                     aria-hidden="true">
+                                    <div class="accordion-panel-inner">
+                                        <div class="course-outcomes">
+                                            <p class="course-outcomes-title">Al finalizar, habrás desarrollado habilidades para:</p>
+                                            <ul class="editorial-list">
+                                                <li>Participar en conversaciones sencillas.</li>
+                                                <li>Describir personas, actividades y situaciones cotidianas.</li>
+                                                <li>Comprender textos breves y mensajes habituales.</li>
+                                                <li>Expresar necesidades, preferencias e información personal.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="course-action">
+                                <a href="#contacto"
+                                   class="course-link"
+                                   data-course="Hebreo: Bet (Nivel A2)"
+                                   aria-label="Consultar horarios Nivel A2 — Hebreo: Bet">
+                                    Consultar horarios Nivel A2
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Hebreo: Guimel (ג) -->
+                    <article class="course-card course-card--guimel reveal delay-2">
+                        <div class="course-banner course-banner--guimel">
+                            <div>
+                                <div class="course-meta">
+                                    <span class="course-level">NIVEL B1 – INTERMEDIO</span>
+                                </div>
+                                <h3 class="course-title">Hebreo: Guimel (<span class="hebrew-text" lang="he" dir="rtl">ג</span>)</h3>
+                            </div>
+                            <span class="course-glyph" lang="he" dir="rtl" aria-hidden="true">ג</span>
+                        </div>
+
+                        <div class="course-body">
+                            <p class="course-tagline">Profundiza en la lengua y desarrolla mayor autonomía en su uso.</p>
+                            <p class="course-description">
+                                Amplía tu vocabulario y fortalece tus conocimientos gramaticales mediante actividades de comprensión, expresión oral y escrita. También trabajarás con textos literarios, periodísticos y de interés general, ampliando tus recursos para comprender y expresar ideas en hebreo.
+                            </p>
+
+                            <div class="course-accordion">
+                                <button type="button"
+                                        id="accordion-btn-guimel"
+                                        class="accordion-trigger"
+                                        aria-expanded="false"
+                                        aria-controls="accordion-panel-guimel">
+                                    <span>Ver habilidades y requisitos</span>
+                                    <span class="accordion-sign" aria-hidden="true">+</span>
+                                </button>
+                                <div id="accordion-panel-guimel"
+                                     class="accordion-panel"
+                                     role="region"
+                                     aria-labelledby="accordion-btn-guimel"
+                                     aria-hidden="true">
+                                    <div class="accordion-panel-inner">
+                                        <div class="course-outcomes">
+                                            <p class="course-outcomes-title">Al finalizar, habrás desarrollado habilidades para:</p>
+                                            <ul class="editorial-list">
+                                                <li>Mantener conversaciones sobre diversos temas.</li>
+                                                <li>Comprender textos de mayor complejidad.</li>
+                                                <li>Expresar opiniones y argumentar ideas.</li>
+                                                <li>Redactar textos con mayor claridad y autonomía.</li>
+                                                <li>Comprender textos seleccionados de carácter literario y periodístico.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="course-action">
+                                <a href="#contacto"
+                                   class="course-link"
+                                   data-course="Hebreo: Guimel (Nivel B1)"
+                                   aria-label="Consultar horarios Nivel B1 — Hebreo: Guimel">
+                                    Consultar horarios Nivel B1
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Taller Complementario estilizado y aligerado -->
+                <div class="courses-complement-wrap">
+                    <div class="courses-group-header courses-group-header--complement reveal">
+                        <span class="courses-group-eyebrow">Taller Complementario</span>
+                        <span class="courses-group-rule" aria-hidden="true"></span>
+                    </div>
+
+                    <article class="course-card course-card--yiddish course-card--featured reveal">
+                        <div class="course-banner course-banner--yiddish">
+                            <div class="course-meta">
+                                <span class="course-level">TALLER INTRODUCTORIO</span>
+                                <span class="course-badge">REQUISITO A1</span>
+                            </div>
+                            <h3 class="course-title">Taller de Yiddish</h3>
+                            <span class="course-banner-rule" aria-hidden="true"></span>
+                            <p class="course-banner-subtitle">Una aproximación lingüística, literaria y cultural independiente de la serie A1–B1.</p>
+                        </div>
+
+                        <div class="course-body">
+                            <p class="course-tagline">Acércate a una lengua de amplia tradición literaria y cultural.</p>
+                            <p class="course-description">
+                                Un taller introductorio para conocer los fundamentos del yiddish, su sistema de escritura, pronunciación y características lingüísticas. Una oportunidad para aproximarte a una lengua vinculada con una importante tradición literaria y cultural.
+                            </p>
+
+                            <p class="course-prereq-box">
+                                Se requiere contar previamente con conocimientos básicos de hebreo moderno (nivel A1 – Alef).
+                            </p>
+
+                            <div class="course-action">
+                                <a href="#contacto"
+                                   class="course-link"
+                                   data-course="Taller de Yiddish"
+                                   aria-label="Solicitar informes del Taller de Yiddish">
+                                    Informes del Taller de Yiddish
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: Pedagogía y Modalidad de Trabajo -->
+        <section id="metodologia" class="methodology on-dark" aria-labelledby="metodologia-titulo">
+            <img
+                class="methodology-bg"
+                src="https://images.pexels.com/photos/3494806/pexels-photo-3494806.jpeg"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async">
+
+            <div class="methodology-overlay" aria-hidden="true"></div>
+
+            <div class="container">
+                <div class="section-head reveal">
+                    <h2 id="metodologia-titulo" class="section-title">Pedagogía y Modalidad de Trabajo</h2>
+                    <div class="section-rule"></div>
+                </div>
+
+                <div class="pillars-grid">
+                    <article class="pillar-card card-light reveal">
+                        <span class="pillar-number" aria-hidden="true">01</span>
+                        <h3 class="pillar-title">Entorno Digital y Aprendizaje Autónomo</h3>
+                        <p class="pillar-text">
+                            Las clases se desarrollan en línea mediante plataformas de comunicación y recursos digitales que facilitan la interacción y el aprendizaje. Integro herramientas tecnológicas, materiales de apoyo y actividades participativas que favorecen la construcción de conocimientos y el desarrollo del aprendizaje autónomo.
+                        </p>
+                    </article>
+
+                    <article class="pillar-card card-light reveal delay-1">
+                        <span class="pillar-number" aria-hidden="true">02</span>
+                        <h3 class="pillar-title">Enseñanza Lingüística y Cultural</h3>
+                        <p class="pillar-text">
+                            El estudio del hebreo integra el aprendizaje de la lengua con el conocimiento de su literatura y contexto cultural. Las clases combinan gramática y vocabulario con actividades prácticas para desarrollar las habilidades de comprensión y expresión oral y escrita. Asimismo, se exploran textos literarios y diversas manifestaciones culturales desde un enfoque académico, independiente de cualquier adscripción religiosa o política.
+                        </p>
+                    </article>
+
+                    <article class="pillar-card card-light reveal delay-2">
+                        <span class="pillar-number" aria-hidden="true">03</span>
+                        <h3 class="pillar-title">Flexibilidad en la Enseñanza</h3>
+                        <p class="pillar-text">
+                            Las clases se ajustan a los intereses, necesidades y propósitos de cada estudiante, ya sean académicos, profesionales, personales o culturales. La enseñanza se ofrece en sesiones individuales y grupos reducidos, con contenidos y actividades adaptados al nivel y ritmo de aprendizaje de los participantes.
+                        </p>
+                    </article>
+                </div>
+
+                <p class="methodology-credit">
+                    Fotografía: <a href="https://www.pexels.com/es-es/foto/hombre-de-pie-dentro-de-la-biblioteca-mientras-lee-un-libro-3494806/" target="_blank" rel="noopener noreferrer">Mark Cruzat / Pexels</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: Trayectoria y Semblanza Académica -->
+        <section id="trayectoria" aria-labelledby="trayectoria-titulo">
+            <div class="credentials-band paper-band">
+                <div class="container">
+                    <div class="section-head reveal">
+                        <span class="section-eyebrow">Carlos Sánchez Mora</span>
+                        <h2 id="trayectoria-titulo" class="section-title">Trayectoria y Semblanza Académica</h2>
+                        <div class="section-rule"></div>
+                    </div>
+
+                    <div class="credentials-rows">
+                        <!-- Rubro I -->
+                        <article class="credential-row credential-row--terracotta reveal">
+                            <div class="credential-heading">
+                                <span class="credential-number" aria-hidden="true">I.</span>
+                                <h3 class="credential-title">Formación Académica</h3>
+                            </div>
+
+                            <div class="credential-content">
+                                <p class="credential-text">
+                                    <strong>Universidad Nacional Autónoma de México (UNAM):</strong>
+                                    Estudios superiores en la Facultad de Contaduría y Administración.
+                                </p>
+
+                                <p class="credential-text">
+                                    <strong>Formación en lengua hebrea | ENALLT-UNAM:</strong>
+                                    Estudios de lengua hebrea en la Escuela Nacional de Lenguas,
+                                    Lingüística y Traducción.
+                                </p>
+
+                                <div class="credential-footnote">
+                                    <p class="credential-text">
+                                        <strong>Formación complementaria internacional:</strong>
+                                        Estudios sobre lengua, literatura e historia de Israel mediante
+                                        los programas <em>Modern Hebrew Poetry</em>, de la Universidad
+                                        Hebrea de Jerusalén, y <em>The History of Modern Israel</em>,
+                                        de la Universidad de Tel Aviv, cursados a través de Coursera.
+                                    </p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Rubro II -->
+                        <article class="credential-row credential-row--navy reveal">
+                            <div class="credential-heading">
+                                <span class="credential-number" aria-hidden="true">II.</span>
+                                <h3 class="credential-title">Formación en Pedagogía Digital</h3>
+                            </div>
+
+                            <div class="credential-content">
+                                <p class="credential-text">
+                                    Preparación docente en el marco del Programa de Formación
+                                    de Becarios de la CUAIEED-UNAM, con estudios en educación
+                                    digital, enseñanza en línea e innovación educativa.
+                                </p>
+
+                                <ul class="editorial-list">
+                                    <li>
+                                        Diplomado <em>Competencias Docentes para la Era Digital</em>.
+                                    </li>
+                                    <li>
+                                        Diplomado <em>Alfabetizaciones Digitales para la Educación
+                                        en Ambientes Abiertos y a Distancia</em>.
+                                    </li>
+                                    <li>
+                                        Seminario <em>Innovación para la Educación en Ambientes
+                                        Abiertos y a Distancia</em>.
+                                    </li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <!-- Rubro III -->
+                        <article class="credential-row credential-row--gold reveal">
+                            <div class="credential-heading">
+                                <span class="credential-number" aria-hidden="true">III.</span>
+                                <h3 class="credential-title">Traducción Literaria</h3>
+                            </div>
+
+                            <div class="credential-content">
+                                <p class="credential-text">
+                                    <strong>Reconocimiento:</strong>
+                                    Primer lugar en el Concurso de Traducción de Poesía 1x1,
+                                    organizado por el Periódico de Poesía de la UNAM, Casa del Lago
+                                    y el Círculo de Traductores, por la traducción al español del
+                                    poema <em>«Canción de cuna»</em>, de Natán Alterman.
+                                </p>
+                                <!-- <p class="credential-link-row"><a href="https://URL-PERIODICO-DE-POESIA" class="credential-link" target="_blank" rel="noopener noreferrer">Leer «Canción de cuna» en Periódico de Poesía UNAM <span aria-hidden="true">&#8599;</span></a></p> -->
+
+                                <p class="credential-text">
+                                    <strong>Colaboración editorial:</strong>
+                                    Colaboración con el Programa Universitario de Estudios sobre
+                                    Democracia, Justicia y Sociedad (PUEDJS-UNAM), mediante la
+                                    traducción del poema <em>«¿De qué manera?»</em>, del poeta
+                                    Amir Or, publicada en la revista universitaria <em>¡GOOOYA!</em>,
+                                    con autorización del autor.
+                                </p>
+                                <!-- <p class="credential-link-row"><a href="https://URL-REVISTA-GOOOYA" class="credential-link" target="_blank" rel="noopener noreferrer">Leer «¿De qué manera?» en la revista ¡GOOOYA! <span aria-hidden="true">&#8599;</span></a></p> -->
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banda concisa de Filosofía Docente y Cierre -->
+            <div class="bio-band">
+                <div class="container bio-grid">
+                    <div class="bio-column reveal">
+                        <span class="section-eyebrow bio-eyebrow">Filosofía Docente y Cierre</span>
+
+                        <p class="bio-lead">
+                            Mi trayectoria académica y profesional se ha desarrollado en tres áreas de interés: el estudio de la lengua hebrea, la traducción literaria y la educación digital.
+                        </p>
+
+                        <p class="bio-paragraph bio-internship">
+                            Durante mis prácticas profesionales en la Coordinación de Aprendizaje Autónomo y Adaptativo de la CUAIEED-UNAM, participé en el desarrollo del portal institucional <em>Recursos para el Aprendizaje Autónomo</em>.
+                        </p>
+                    </div>
+
+                    <div class="bio-column reveal delay-1">
+                        <blockquote class="bio-quote">
+                            <p>
+                                Concibo el aprendizaje de una lengua como una experiencia que va más allá del conocimiento de su gramática y vocabulario: implica desarrollar la capacidad de comunicarse, comprender otras perspectivas y descubrir nuevas expresiones culturales. Desde esta visión, mi propósito es ofrecer una enseñanza rigurosa y flexible, que permita a cada estudiante avanzar en su aprendizaje y acercarse al hebreo desde sus propios intereses y objetivos.
+                            </p>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: Contacto directo -->
+        <section id="contacto" class="contact paper-band" aria-labelledby="contacto-titulo">
+            <div class="container">
+                <div class="contact-panel reveal">
+                    <div class="contact-intro">
+                        <h2 id="contacto-titulo" class="contact-title">¿Te interesa comenzar?</h2>
+                        <p class="contact-subtitle">Conoce la oferta académica y consulta los horarios disponibles.</p>
+
+                        <div class="contact-copy">
+                            <p>Si tienes dudas sobre el nivel que te corresponde o deseas conocer los contenidos de los cursos, puedes escribirme directamente.</p>
+                            <p>Con gusto resolveré tus dudas y te orientaré para comenzar tu aprendizaje del hebreo moderno.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-channels on-dark">
+                        <div id="whatsapp-channel" class="channel channel--whatsapp">
+                            <p class="channel-label">Atención directa vía WhatsApp</p>
+                            <a id="whatsapp-link"
+                               href="https://wa.me/525530709738?text=Hola,%20Carlos.%20Me%20interesa%20solicitar%20informes%20de%20horarios%20para%20los%20cursos%20de%20idiomas."
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="channel-btn">
+                                <svg class="channel-btn-icon"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.65"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     aria-hidden="true"
+                                     focusable="false">
+                                    <path d="M3 21l1.206-4.5A9 9 0 1 1 7.5 19.794L3 21z"></path>
+                                    <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"></path>
+                                </svg>
+                                <span>Enviar mensaje por WhatsApp</span>
+                            </a>
+                            <p id="whatsapp-context" class="channel-context" aria-live="polite" hidden>
+                                <span id="whatsapp-context-text"></span>
+                                <button id="whatsapp-reset" type="button" class="channel-reset">Restablecer</button>
+                            </p>
+                        </div>
+
+                        <div class="channel">
+                            <p class="channel-label">O escríbeme directamente al correo:</p>
+                            <a href="mailto:carsanchez925@gmail.com" class="channel-email">
+                                carsanchez925@gmail.com
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SECCIÓN 6: Pie de página -->
+    <footer class="site-footer on-dark">
+        <div class="container footer-inner">
+            <p>&copy; <span id="current-year">2026</span> Carlos Sánchez Mora. Todos los derechos reservados. | Enseñanza de lenguas y formación académica en línea.</p>
+            <span class="footer-glyphs" lang="he" dir="rtl" aria-hidden="true">א · ב · ג</span>
+        </div>
+    </footer>
+
+    <!-- Script local -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

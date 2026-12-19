@@ -1,0 +1,201 @@
+(function () {
+    'use strict';
+
+    // 1. Año actualizado automáticamente
+    var yearEl = document.getElementById('current-year');
+    if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+    }
+
+    // 2. Menú móvil accesible
+    var nav = document.getElementById('main-nav');
+    var mobileBtn = document.getElementById('mobile-btn');
+    var mobileMenu = document.getElementById('mobile-menu');
+    var mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function setMenu(open) {
+        if (!mobileBtn || !mobileMenu) return;
+        mobileBtn.setAttribute('aria-expanded', String(open));
+        mobileBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+        mobileMenu.setAttribute('aria-hidden', String(!open));
+        mobileMenu.classList.toggle('is-open', open);
+    }
+
+    if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', function () {
+            setMenu(!mobileMenu.classList.contains('is-open'));
+        });
+
+        mobileLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+                setMenu(false);
+            });
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+                setMenu(false);
+                mobileBtn.focus();
+            }
+        });
+
+        document.addEventListener('click', function (event) {
+            if (nav && mobileMenu.classList.contains('is-open') && !nav.contains(event.target)) {
+                setMenu(false);
+            }
+        });
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth >= 980) {
+                setMenu(false);
+            }
+            onScroll();
+        });
+    }
+
+    // 3. Acordeones minimalistas en tarjetas de Hebreo (mejora progresiva)
+    var accordionTriggers = document.querySelectorAll('.accordion-trigger');
+    if (accordionTriggers.length) {
+        document.documentElement.classList.add('js-accordion');
+
+        accordionTriggers.forEach(function (trigger) {
+            var panelId = trigger.getAttribute('aria-controls');
+            var panel = panelId ? document.getElementById(panelId) : null;
+            var sign = trigger.querySelector('.accordion-sign');
+
+            if (!panel) return;
+
+            trigger.addEventListener('click', function () {
+                var isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+                var nextState = !isExpanded;
+
+                trigger.setAttribute('aria-expanded', String(nextState));
+                panel.setAttribute('aria-hidden', String(!nextState));
+                panel.classList.toggle('is-open', nextState);
+
+                if (sign) {
+                    sign.textContent = nextState ? '\u2212' : '+';
+                }
+            });
+        });
+    }
+
+    // 4. Revelado progresivo seguro
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var revealEls = document.querySelectorAll('.reveal');
+
+    if (!prefersReduced && 'IntersectionObserver' in window && revealEls.length) {
+        document.documentElement.classList.add('js-reveal');
+
+        var observer = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.05,
+            rootMargin: '0px 0px -28px 0px'
+        });
+
+        revealEls.forEach(function (el) {
+            var rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.96) {
+                el.classList.add('is-visible');
+            } else {
+                observer.observe(el);
+            }
+        });
+    }
+
+    // 5. Estado compacto de la barra superior e indicador de sección activa
+    var sections = document.querySelectorAll('main section[id]');
+    var allTrackedLinks = document.querySelectorAll('.nav-links a[href^="#"], .mobile-menu a[href^="#"]');
+
+    function onScroll() {
+        var y = window.scrollY || window.pageYOffset;
+
+        if (nav) {
+            nav.classList.toggle('is-scrolled', y > 36);
+        }
+
+        var activeId = sections.length ? sections[0].getAttribute('id') : '';
+        var navHeight = nav ? nav.getBoundingClientRect().height : 72;
+        var probe = y + navHeight + 80;
+        var atBottom = (window.innerHeight + y) >= (document.documentElement.scrollHeight - 24);
+
+        if (atBottom && sections.length) {
+            activeId = sections[sections.length - 1].getAttribute('id');
+        } else {
+            sections.forEach(function (section) {
+                var top = section.getBoundingClientRect().top + y;
+                if (probe >= top) {
+                    activeId = section.getAttribute('id');
+                }
+            });
+        }
+
+        allTrackedLinks.forEach(function (link) {
+            var matches = link.getAttribute('href') === '#' + activeId;
+            link.classList.toggle('is-active', matches);
+            if (matches) {
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('load', onScroll);
+    onScroll();
+
+    // 6. Enlace directo de WhatsApp con contexto según el curso seleccionado
+    var whatsappChannel = document.getElementById('whatsapp-channel');
+    var whatsappLink = document.getElementById('whatsapp-link');
+    var whatsappContext = document.getElementById('whatsapp-context');
+    var whatsappContextText = document.getElementById('whatsapp-context-text');
+    var whatsappReset = document.getElementById('whatsapp-reset');
+    var courseLinks = document.querySelectorAll('.course-link[data-course]');
+    var defaultWhatsAppHref = whatsappLink ? whatsappLink.getAttribute('href') : '';
+    var highlightTimer = null;
+
+    if (whatsappLink && courseLinks.length) {
+        courseLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+                var courseName = link.getAttribute('data-course');
+                if (!courseName) return;
+
+                var message = 'Hola, Carlos. Me interesa consultar horarios y disponibilidad para ' + courseName + '.';
+                whatsappLink.setAttribute('href', 'https://wa.me/525530709738?text=' + encodeURIComponent(message));
+
+                if (whatsappContext && whatsappContextText) {
+                    whatsappContextText.textContent = 'Mensaje preparado para: ' + courseName;
+                    whatsappContext.hidden = false;
+                }
+
+                if (whatsappChannel && !prefersReduced) {
+                    whatsappChannel.classList.remove('is-highlighted');
+                    void whatsappChannel.offsetWidth;
+                    whatsappChannel.classList.add('is-highlighted');
+                    clearTimeout(highlightTimer);
+                    highlightTimer = setTimeout(function () {
+                        whatsappChannel.classList.remove('is-highlighted');
+                    }, 1800);
+                }
+            });
+        });
+
+        if (whatsappReset) {
+            whatsappReset.addEventListener('click', function () {
+                whatsappLink.setAttribute('href', defaultWhatsAppHref);
+                if (whatsappContext && whatsappContextText) {
+                    whatsappContext.hidden = true;
+                    whatsappContextText.textContent = '';
+                }
+                whatsappLink.focus();
+            });
+        }
+    }
+})();
