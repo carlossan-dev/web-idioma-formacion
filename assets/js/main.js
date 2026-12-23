@@ -112,6 +112,10 @@
     // 5. Estado compacto de la barra superior e indicador de sección activa
     var sections = document.querySelectorAll('main section[id]');
     var allTrackedLinks = document.querySelectorAll('.nav-links a[href^="#"], .mobile-menu a[href^="#"]');
+    var backToTop = document.getElementById('back-to-top');
+    var footer = document.querySelector('.site-footer');
+    var lastFooterLift = -1;
+    var backToTopThreshold = 450;
 
     function onScroll() {
         var y = window.scrollY || window.pageYOffset;
@@ -145,6 +149,30 @@
                 link.removeAttribute('aria-current');
             }
         });
+        if (backToTop) {
+            var showBackToTop = y > backToTopThreshold;
+
+            if (!showBackToTop && document.activeElement === backToTop) {
+                backToTop.blur();
+            }
+
+            backToTop.classList.toggle('is-visible', showBackToTop);
+            backToTop.setAttribute('aria-hidden', String(!showBackToTop));
+
+            if (showBackToTop) {
+                backToTop.removeAttribute('tabindex');
+            } else {
+                backToTop.setAttribute('tabindex', '-1');
+            }
+
+            if (footer) {
+                var footerOverlap = Math.max(0, Math.round(window.innerHeight - footer.getBoundingClientRect().top));
+                if (footerOverlap !== lastFooterLift) {
+                    lastFooterLift = footerOverlap;
+                    backToTop.style.setProperty('--btt-footer-lift', footerOverlap + 'px');
+                }
+            }
+        }
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });

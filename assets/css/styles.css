@@ -1821,6 +1821,84 @@ html.js-accordion .accordion-panel.is-open {
     user-select: none;
 }
 
+/* -------------------------------------------------------
+   7. Botón flotante: Volver arriba
+------------------------------------------------------- */
+.back-to-top {
+    --btt-gap: 1.15rem;
+    --btt-footer-lift: 0px;
+    position: fixed;
+    right: calc(var(--btt-gap) + env(safe-area-inset-right, 0px));
+    bottom: calc(var(--btt-gap) + env(safe-area-inset-bottom, 0px) + var(--btt-footer-lift));
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background-color: var(--ivory);
+    color: var(--navy);
+    border: 1px solid var(--line-strong);
+    border-top: 2px solid var(--gold);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 0.28s var(--ease-editorial),
+                visibility 0.28s var(--ease-editorial),
+                transform 0.28s var(--ease-editorial),
+                background-color 0.24s var(--ease-editorial),
+                border-color 0.24s var(--ease-editorial),
+                color 0.24s var(--ease-editorial),
+                box-shadow 0.24s var(--ease-editorial);
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background-color: var(--navy);
+    color: var(--ivory);
+    border-color: var(--line-light);
+    border-top-color: var(--terracotta);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+}
+
+.back-to-top:active {
+    transform: translateY(0);
+}
+
+.back-to-top:focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 3px;
+}
+
+.back-to-top-icon {
+    width: 20px;
+    height: 20px;
+    display: block;
+    transition: transform 0.24s var(--ease-editorial);
+}
+
+.back-to-top:hover .back-to-top-icon {
+    transform: translateY(-1px);
+}
+
+@media (min-width: 768px) {
+    .back-to-top {
+        --btt-gap: 1.5rem;
+        width: 46px;
+        height: 46px;
+    }
+}
+
 @media (forced-colors: active) {
     .paper-band::before,
     .methodology::before,
