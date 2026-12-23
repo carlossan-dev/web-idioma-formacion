@@ -1402,7 +1402,7 @@ html.js-accordion .accordion-panel.is-open {
     letter-spacing: 0.04em;
     color: var(--gold-text);
     flex-shrink: 0;
-    min-width: 1.85rem;
+    min-width: 2.35rem;
 }
 
 .credential-row--terracotta .credential-number {
@@ -1438,6 +1438,22 @@ html.js-accordion .accordion-panel.is-open {
 .credential-text strong {
     color: var(--navy);
     font-weight: 600;
+}
+
+.credential-subtitle {
+    font-size: 0.99rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--navy);
+    margin-bottom: 0.55rem;
+}
+
+.credential-text + .credential-text--list-intro {
+    margin-top: 0.9rem;
+}
+
+.credential-content .credential-text--list-intro + .editorial-list {
+    margin-top: 0.55rem;
 }
 
 .credential-content .editorial-list {
