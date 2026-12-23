@@ -20,7 +20,7 @@
     --line-light: rgba(247, 245, 240, 0.2);
     --font-serif: "EB Garamond", Georgia, "Times New Roman", serif;
     --font-sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --font-hebrew: "Frank Ruhl Libre", Georgia, serif;
+    --font-hebrew: "Assistant", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --container: 1200px;
     --radius: 6px;
     --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
@@ -105,7 +105,7 @@ h1, h2, h3, blockquote {
 .hebrew-text {
     font-family: var(--font-hebrew);
     font-weight: 500;
-    font-size: 1.04em;
+    font-size: 1em;
     unicode-bidi: isolate;
 }
 
@@ -600,7 +600,7 @@ html.js-reveal .reveal.delay-2 { transition-delay: 160ms; }
     font-family: var(--font-hebrew);
     font-size: 1.14rem;
     letter-spacing: 0.34em;
-    color: var(--gold-light);
+    color: rgba(247, 245, 240, 0.76);
     user-select: none;
 }
 
@@ -1817,7 +1817,7 @@ html.js-accordion .accordion-panel.is-open {
     font-family: var(--font-hebrew);
     font-size: 1.04rem;
     letter-spacing: 0.28em;
-    color: var(--gold-light);
+    color: rgba(247, 245, 240, 0.8);
     user-select: none;
 }
 
