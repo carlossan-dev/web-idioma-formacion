@@ -1482,6 +1482,10 @@ html.js-tabs .credentials-panel.is-active {
     border-radius: var(--radius);
 }
 
+.credentials-next-btn {
+    display: none;
+}
+
 @keyframes credentialsPanelIn {
     from {
         opacity: 0;
@@ -1526,6 +1530,64 @@ html.js-tabs .credentials-panel.is-active {
     .credentials-tab[aria-selected="true"] {
         background-color: var(--surface);
         border-color: var(--line-strong);
+    }
+
+    html.js-tabs .credentials-next-btn {
+        appearance: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        width: 100%;
+        margin-top: 1.5rem;
+        padding: 1rem 1.15rem;
+        background-color: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-left: 3px solid var(--gold);
+        border-radius: var(--radius);
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    html.js-tabs .credentials-next-btn:hover,
+    html.js-tabs .credentials-next-btn:active {
+        background-color: var(--ivory);
+        border-left-color: var(--terracotta);
+    }
+
+    .credentials-next-eyebrow {
+        font-family: var(--font-sans);
+        font-size: 0.74rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        line-height: 1.3;
+        color: var(--slate);
+    }
+
+    .credentials-next-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.75rem;
+        width: 100%;
+    }
+
+    .credentials-next-title {
+        font-family: var(--font-serif);
+        font-size: 1.18rem;
+        font-weight: 500;
+        line-height: 1.25;
+        color: var(--navy);
+    }
+
+    .credentials-next-range {
+        font-family: var(--font-serif);
+        font-size: 0.86rem;
+        letter-spacing: 0.04em;
+        color: var(--gold-text);
+        white-space: nowrap;
+        flex-shrink: 0;
     }
 }
 

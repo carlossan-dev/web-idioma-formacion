@@ -273,6 +273,17 @@
                     activateTab(tabs[nextIndex], true, true);
                 });
             });
+
+            var nextButtons = container.querySelectorAll('.credentials-next-btn[data-next-tab]');
+            nextButtons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var nextTabId = btn.getAttribute('data-next-tab');
+                    var nextTab = nextTabId ? document.getElementById(nextTabId) : null;
+                    if (nextTab && tabs.indexOf(nextTab) !== -1) {
+                        activateTab(nextTab, false, true);
+                    }
+                });
+            });
         });
     }
 
