@@ -1377,7 +1377,7 @@ html.js-accordion .accordion-panel.is-open {
 }
 
 /* -------------------------------------------------------
-   4. Trayectoria y Semblanza Académica
+   4. Perfil Docente y Trayectoria / Semblanza Académica
 ------------------------------------------------------- */
 .credentials-band {
     background:
@@ -1388,207 +1388,89 @@ html.js-accordion .accordion-panel.is-open {
     border-bottom: 1px solid var(--line);
 }
 
-.credentials-tabs {
-    max-width: 66rem;
+/* Tarjeta editorial de resumen de perfil docente (index.html) */
+.profile-summary-card {
+    max-width: 52rem;
     margin-inline: auto;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem;
+    box-shadow: var(--shadow-card);
 }
 
-.credentials-tablist {
-    display: none;
-}
-
-html.js-tabs .credentials-tablist {
+.profile-summary-body {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 0.5rem;
-    border-bottom: 1px solid var(--line-strong);
+    flex-direction: column;
+    gap: 1.15rem;
 }
 
-.credentials-tab {
-    appearance: none;
-    position: relative;
+.profile-summary-text {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.12rem, 1.55vw, 1.24rem);
+    line-height: 1.72;
+    font-variant-numeric: oldstyle-nums proportional-nums;
+    color: var(--slate-dark);
+}
+
+.profile-summary-action {
+    margin-top: 1.85rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: center;
+}
+
+.btn-editorial-outline {
     display: inline-flex;
-    align-items: baseline;
-    padding: 0.85rem 1.25rem;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    padding: 0.85rem 1.65rem;
     background-color: transparent;
-    border: 1px solid transparent;
-    border-bottom: none;
-    border-radius: var(--radius) var(--radius) 0 0;
-    font-family: var(--font-serif);
-    font-size: 1.16rem;
-    font-weight: 500;
-    line-height: 1.25;
-    color: var(--slate);
-    cursor: pointer;
-    transition: color 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
-}
-
-.credentials-tab-range {
-    font-family: var(--font-serif);
-    font-size: 0.86rem;
-    letter-spacing: 0.04em;
-    color: var(--gold-text);
-    margin-left: 0.55rem;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.credentials-tab::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    bottom: -1px;
-    height: 2.5px;
-    background-color: transparent;
-    transition: background-color 0.22s ease;
-}
-
-.credentials-tab:hover {
     color: var(--navy);
-    background-color: rgba(255, 255, 255, 0.48);
+    border: 1.5px solid var(--navy);
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.015em;
+    transition: background-color 0.25s var(--ease-editorial),
+                border-color 0.25s var(--ease-editorial),
+                color 0.25s var(--ease-editorial),
+                transform 0.25s var(--ease-editorial),
+                box-shadow 0.25s var(--ease-editorial);
 }
 
-.credentials-tab[aria-selected="true"] {
-    color: var(--navy);
-    background-color: rgba(255, 255, 255, 0.78);
-    border-color: var(--line);
+.btn-editorial-outline:hover {
+    background-color: var(--navy);
+    border-color: var(--navy);
+    color: var(--ivory);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card-hover);
 }
 
-.credentials-tab[aria-selected="true"]::after {
-    background-color: var(--terracotta);
+@media (min-width: 520px) {
+    .btn-editorial-outline {
+        width: auto;
+        padding: 0.9rem 1.95rem;
+    }
 }
 
+@media (min-width: 768px) {
+    .profile-summary-card {
+        padding: 2.75rem 3.25rem;
+    }
+}
+
+/* Secuencia vertical continua de rubros (trayectoria.html) */
 .credentials-rows {
     max-width: 66rem;
     margin-inline: auto;
     border-top: 1px solid var(--line-strong);
-}
-
-html.js-tabs .credentials-rows {
-    border-top: none;
-}
-
-html.js-tabs .credentials-panel[hidden] {
-    display: none;
-}
-
-html.js-tabs .credentials-panel.is-active {
-    animation: credentialsPanelIn 0.28s var(--ease-editorial);
-}
-
-.credentials-panel:focus-visible {
-    outline: 2px solid var(--terracotta);
-    outline-offset: 6px;
-    border-radius: var(--radius);
-}
-
-.credentials-next-btn {
-    display: none;
-}
-
-@keyframes credentialsPanelIn {
-    from {
-        opacity: 0;
-        transform: translateY(6px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@media (max-width: 639px) {
-    html.js-tabs .credentials-tablist {
-        flex-direction: column;
-        gap: 0.4rem;
-        padding-bottom: 0.85rem;
-        border-bottom: 1px solid var(--line-strong);
-    }
-
-    .credentials-tab {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        width: 100%;
-        text-align: left;
-        padding: 0.78rem 1rem;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        background-color: rgba(255, 255, 255, 0.45);
-    }
-
-    .credentials-tab::after {
-        inset-inline: auto;
-        inset-block: 0;
-        left: 0;
-        bottom: 0;
-        width: 3px;
-        height: auto;
-        border-radius: var(--radius) 0 0 var(--radius);
-    }
-
-    .credentials-tab[aria-selected="true"] {
-        background-color: var(--surface);
-        border-color: var(--line-strong);
-    }
-
-    html.js-tabs .credentials-next-btn {
-        appearance: none;
-        display: flex;
-        flex-direction: column;
-        gap: 0.25rem;
-        width: 100%;
-        margin-top: 1.5rem;
-        padding: 1rem 1.15rem;
-        background-color: var(--surface);
-        border: 1px solid var(--line-strong);
-        border-left: 3px solid var(--gold);
-        border-radius: var(--radius);
-        text-align: left;
-        cursor: pointer;
-        transition: border-color 0.22s ease, background-color 0.22s ease;
-    }
-
-    html.js-tabs .credentials-next-btn:hover,
-    html.js-tabs .credentials-next-btn:active {
-        background-color: var(--ivory);
-        border-left-color: var(--terracotta);
-    }
-
-    .credentials-next-eyebrow {
-        font-family: var(--font-sans);
-        font-size: 0.74rem;
-        font-weight: 600;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        line-height: 1.3;
-        color: var(--slate);
-    }
-
-    .credentials-next-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 0.75rem;
-        width: 100%;
-    }
-
-    .credentials-next-title {
-        font-family: var(--font-serif);
-        font-size: 1.18rem;
-        font-weight: 500;
-        line-height: 1.25;
-        color: var(--navy);
-    }
-
-    .credentials-next-range {
-        font-family: var(--font-serif);
-        font-size: 0.86rem;
-        letter-spacing: 0.04em;
-        color: var(--gold-text);
-        white-space: nowrap;
-        flex-shrink: 0;
-    }
 }
 
 .credential-row {
@@ -2119,11 +2001,163 @@ html.js-tabs .credentials-panel.is-active {
     }
 }
 
+/* -------------------------------------------------------
+   8. Subpágina editorial (trayectoria.html)
+------------------------------------------------------- */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.subpage-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 75% 58% at 50% 0%, #1F3F63 0%, rgba(16, 36, 58, 0) 70%),
+        radial-gradient(ellipse 85% 60% at 50% 100%, #091523 0%, rgba(16, 36, 58, 0) 75%),
+        var(--navy);
+    color: var(--ivory);
+    padding-block: 6.25rem 3rem;
+    border-bottom: 2px solid rgba(185, 154, 104, 0.35);
+}
+
+.subpage-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: var(--cloth-grain);
+    background-repeat: repeat;
+    background-size: 260px 260px;
+    opacity: var(--cloth-grain-opacity);
+    mix-blend-mode: overlay;
+}
+
+.subpage-hero > .container {
+    position: relative;
+    z-index: 1;
+}
+
+.subpage-hero-inner {
+    max-width: 66rem;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.subpage-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.15rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgba(247, 245, 240, 0.84);
+    border-bottom: 1px solid rgba(226, 198, 151, 0.4);
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.subpage-back:hover {
+    color: var(--gold-light);
+    border-color: var(--gold-light);
+}
+
+.subpage-eyebrow {
+    color: var(--gold-light);
+    margin-bottom: 0.45rem;
+}
+
+.subpage-title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    color: var(--ivory);
+}
+
+.subpage-rule {
+    width: 56px;
+    height: 2.5px;
+    background-color: var(--gold);
+    margin-top: 1.15rem;
+}
+
+@media (min-width: 920px) {
+    .subpage-hero {
+        padding-block: 7.5rem 3.75rem;
+    }
+}
+
+.subpage-cta {
+    background:
+        radial-gradient(ellipse 70% 55% at 50% 45%, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0) 72%),
+        linear-gradient(180deg, #F8F6F0 0%, #EDE9DF 100%);
+    padding-block: 4.5rem;
+}
+
+.subpage-cta-box {
+    max-width: 52rem;
+    margin-inline: auto;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--terracotta);
+    border-radius: var(--radius);
+    padding: 2.25rem 1.5rem;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+}
+
+.subpage-cta-title {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+    line-height: 1.14;
+    color: var(--navy);
+}
+
+.subpage-cta-text {
+    margin: 0.9rem auto 0;
+    max-width: 40rem;
+    font-size: 1rem;
+    line-height: 1.66;
+    color: var(--slate-dark);
+}
+
+.subpage-cta-actions {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+}
+
+@media (min-width: 768px) {
+    .subpage-cta {
+        padding-block: 5.25rem;
+    }
+    .subpage-cta-box {
+        padding: 3rem 3.25rem;
+    }
+}
+
 @media (forced-colors: active) {
     .paper-band::before,
     .methodology::before,
     .methodology-bg,
-    .methodology-overlay {
+    .methodology-overlay,
+    .subpage-hero::before {
         display: none;
     }
 }

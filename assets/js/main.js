@@ -150,6 +150,7 @@
                 link.removeAttribute('aria-current');
             }
         });
+
         if (backToTop) {
             var showBackToTop = y > backToTopThreshold;
 
@@ -176,122 +177,11 @@
         }
     }
 
-    // 6. Pestañas accesibles en Trayectoria (WAI-ARIA APG + mejora progresiva)
-    var tabContainers = document.querySelectorAll('[data-tabs]');
-    if (tabContainers.length) {
-        document.documentElement.classList.add('js-tabs');
-
-        tabContainers.forEach(function (container) {
-            var tabs = Array.prototype.slice.call(container.querySelectorAll('[role="tab"]'));
-            if (!tabs.length) return;
-
-            function activateTab(targetTab, moveFocus, updateLayout) {
-                var activePanel = null;
-
-                tabs.forEach(function (tab) {
-                    var isSelected = tab === targetTab;
-                    var panelId = tab.getAttribute('aria-controls');
-                    var panel = panelId ? document.getElementById(panelId) : null;
-
-                    tab.setAttribute('aria-selected', String(isSelected));
-                    tab.setAttribute('tabindex', isSelected ? '0' : '-1');
-                    tab.classList.toggle('is-active', isSelected);
-
-                    if (panel) {
-                        panel.hidden = !isSelected;
-                        panel.classList.toggle('is-active', isSelected);
-
-                        if (isSelected) {
-                            activePanel = panel;
-                            var pendingReveals = panel.querySelectorAll('.reveal:not(.is-visible)');
-                            pendingReveals.forEach(function (el) {
-                                el.classList.add('is-visible');
-                                if (revealObserver) {
-                                    revealObserver.unobserve(el);
-                                }
-                            });
-                        }
-                    }
-                });
-
-                if (moveFocus) {
-                    targetTab.focus();
-                }
-
-                if (updateLayout) {
-                    onScroll();
-
-                    if (activePanel) {
-                        var panelRect = activePanel.getBoundingClientRect();
-                        var shouldScrollToPanel = window.innerWidth < 640 || panelRect.top > window.innerHeight * 0.75;
-
-                        if (shouldScrollToPanel) {
-                            var navHeight = nav ? nav.getBoundingClientRect().height : 72;
-                            var targetTop = Math.max(0, Math.round(panelRect.top + (window.scrollY || window.pageYOffset) - navHeight - 16));
-
-                            window.scrollTo({
-                                top: targetTop,
-                                behavior: prefersReduced ? 'auto' : 'smooth'
-                            });
-                        }
-                    }
-                }
-            }
-
-            var initialTab = tabs.find(function (tab) {
-                return tab.getAttribute('aria-selected') === 'true';
-            }) || tabs[0];
-
-            activateTab(initialTab, false, false);
-
-            tabs.forEach(function (tab, index) {
-                tab.addEventListener('click', function () {
-                    activateTab(tab, false, true);
-                });
-
-                tab.addEventListener('keydown', function (event) {
-                    var nextIndex = null;
-
-                    switch (event.key) {
-                        case 'ArrowRight':
-                            nextIndex = (index + 1) % tabs.length;
-                            break;
-                        case 'ArrowLeft':
-                            nextIndex = (index - 1 + tabs.length) % tabs.length;
-                            break;
-                        case 'Home':
-                            nextIndex = 0;
-                            break;
-                        case 'End':
-                            nextIndex = tabs.length - 1;
-                            break;
-                        default:
-                            return;
-                    }
-
-                    event.preventDefault();
-                    activateTab(tabs[nextIndex], true, true);
-                });
-            });
-
-            var nextButtons = container.querySelectorAll('.credentials-next-btn[data-next-tab]');
-            nextButtons.forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    var nextTabId = btn.getAttribute('data-next-tab');
-                    var nextTab = nextTabId ? document.getElementById(nextTabId) : null;
-                    if (nextTab && tabs.indexOf(nextTab) !== -1) {
-                        activateTab(nextTab, false, true);
-                    }
-                });
-            });
-        });
-    }
-
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('load', onScroll);
     onScroll();
 
-    // 7. Enlace directo de WhatsApp con contexto según el curso seleccionado y UX móvil
+    // 6. Enlace directo de WhatsApp con contexto según el curso seleccionado y UX móvil
     var whatsappChannel = document.getElementById('whatsapp-channel');
     var whatsappLink = document.getElementById('whatsapp-link');
     var whatsappContext = document.getElementById('whatsapp-context');
