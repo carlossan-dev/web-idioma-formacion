@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
-<!DOCTYPE html>
 <html lang="es" prefix="og: https://ogp.me/ns#">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://images.pexels.com data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
 
     <title>Carlos Sánchez Mora | Profesor de Hebreo y Traductor Literario</title>
 
@@ -277,6 +276,8 @@
                                 Un curso introductorio para familiarizarte con el alfabeto, la pronunciación y las estructuras básicas de la lengua hebrea. Aprenderás a leer y escribir tus primeras palabras, ampliar tu vocabulario y utilizar expresiones sencillas en situaciones cotidianas.
                             </p>
 
+                            <p class="course-quick-meta"><strong>Modalidad:</strong> 100 % en línea · Individual o grupo reducido</p>
+
                             <div class="course-accordion">
                                 <button type="button"
                                         id="accordion-btn-alef"
@@ -335,6 +336,8 @@
                                 Profundiza en el vocabulario, las conjugaciones y las estructuras gramaticales del hebreo moderno. Mediante diálogos, textos breves y actividades prácticas, desarrollarás mayor confianza para comunicarte en situaciones cotidianas.
                             </p>
 
+                            <p class="course-quick-meta"><strong>Modalidad:</strong> 100 % en línea · Individual o grupo reducido</p>
+
                             <div class="course-accordion">
                                 <button type="button"
                                         id="accordion-btn-bet"
@@ -391,6 +394,8 @@
                             <p class="course-description">
                                 Amplía tu vocabulario y fortalece tus conocimientos gramaticales mediante actividades de comprensión, expresión oral y escrita. También trabajarás con textos literarios, periodísticos y de interés general, ampliando tus recursos para comprender y expresar ideas en hebreo.
                             </p>
+
+                            <p class="course-quick-meta"><strong>Modalidad:</strong> 100 % en línea · Individual o grupo reducido</p>
 
                             <div class="course-accordion">
                                 <button type="button"
@@ -535,169 +540,225 @@
                         <div class="section-rule"></div>
                     </div>
 
-                    <div class="credentials-rows">
-                        <!-- Rubro I -->
-                        <article class="credential-row credential-row--terracotta reveal">
-                            <div class="credential-heading">
-                                <span class="credential-number" aria-hidden="true">I.</span>
-                                <h3 class="credential-title">Formación Académica</h3>
+                    <div class="credentials-tabs" data-tabs>
+                        <div class="credentials-tablist" role="tablist" aria-label="Categorías de trayectoria académica">
+                            <button type="button"
+                                    id="tab-formacion"
+                                    class="credentials-tab is-active"
+                                    role="tab"
+                                    aria-selected="true"
+                                    aria-controls="panel-formacion"
+                                    tabindex="0">
+                                <span>Formación Académica</span>
+                                <span class="credentials-tab-range" aria-hidden="true">I – II</span>
+                            </button>
+                            <button type="button"
+                                    id="tab-traduccion"
+                                    class="credentials-tab"
+                                    role="tab"
+                                    aria-selected="false"
+                                    aria-controls="panel-traduccion"
+                                    tabindex="-1">
+                                <span>Traducción y Distinciones</span>
+                                <span class="credentials-tab-range" aria-hidden="true">III – V</span>
+                            </button>
+                            <button type="button"
+                                    id="tab-investigacion"
+                                    class="credentials-tab"
+                                    role="tab"
+                                    aria-selected="false"
+                                    aria-controls="panel-investigacion"
+                                    tabindex="-1">
+                                <span>Líneas de Investigación</span>
+                                <span class="credentials-tab-range" aria-hidden="true">VI</span>
+                            </button>
+                        </div>
+
+                        <div class="credentials-rows">
+                            <!-- Pestaña 1: Formación Académica (Rubro I y Rubro II) -->
+                            <div id="panel-formacion"
+                                 class="credentials-panel is-active"
+                                 role="tabpanel"
+                                 aria-labelledby="tab-formacion"
+                                 tabindex="0">
+                                <!-- Rubro I -->
+                                <article class="credential-row credential-row--terracotta reveal">
+                                    <div class="credential-heading">
+                                        <span class="credential-number" aria-hidden="true">I.</span>
+                                        <h3 class="credential-title">Formación Académica</h3>
+                                    </div>
+
+                                    <div class="credential-content">
+                                        <p class="credential-text">
+                                            <strong>Universidad Nacional Autónoma de México (UNAM).</strong>
+                                            Estudios universitarios en la Facultad de Contaduría y Administración.
+                                        </p>
+
+                                        <p class="credential-text">
+                                            <strong>Formación en lengua hebrea | ENALLT-UNAM.</strong>
+                                            Estudios de lengua hebrea en la Escuela Nacional de Lenguas,
+                                            Lingüística y Traducción de la Universidad Nacional Autónoma de México.
+                                        </p>
+
+                                        <div class="credential-footnote">
+                                            <p class="credential-text">
+                                                <strong>Formación complementaria internacional.</strong>
+                                                Estudios de poesía hebrea moderna e historia contemporánea de Israel mediante
+                                                los programas <em>Modern Hebrew Poetry</em> (<span class="hebrew-text" lang="he" dir="rtl">שירה עברית מודרנית</span>),
+                                                de la Universidad Hebrea de Jerusalén, y
+                                                <em>The History of Modern Israel – Part I: From an Idea to a State</em>,
+                                                de la Universidad de Tel Aviv, cursados a través de Coursera.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </article>
+
+                                <!-- Rubro II -->
+                                <article class="credential-row credential-row--navy reveal">
+                                    <div class="credential-heading">
+                                        <span class="credential-number" aria-hidden="true">II.</span>
+                                        <h3 class="credential-title">Formación en Pedagogía Digital</h3>
+                                    </div>
+
+                                    <div class="credential-content">
+                                        <p class="credential-subtitle">
+                                            Programa de Formación de Becarios | Coordinación de Universidad Abierta, Innovación Educativa y Educación a Distancia (CUAIEED-UNAM).
+                                        </p>
+
+                                        <p class="credential-text">
+                                            Preparación docente en el marco del Programa de Formación
+                                            de Becarios de la CUAIEED-UNAM, con formación en educación
+                                            digital, enseñanza en línea e innovación educativa.
+                                        </p>
+
+                                        <p class="credential-text credential-text--list-intro">
+                                            Como parte de esta preparación, cursó los siguientes programas:
+                                        </p>
+
+                                        <ul class="editorial-list">
+                                            <li>
+                                                Diplomado: <em>Competencias Docentes para la Era Digital</em>.
+                                            </li>
+                                            <li>
+                                                Diplomado: <em>Alfabetizaciones Digitales para la Educación
+                                                en Ambientes Abiertos y a Distancia</em>.
+                                            </li>
+                                            <li>
+                                                Seminario: <em>Innovación para la Educación en Ambientes
+                                                Abiertos y a Distancia</em>.
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </article>
                             </div>
 
-                            <div class="credential-content">
-                                <p class="credential-text">
-                                    <strong>Universidad Nacional Autónoma de México (UNAM).</strong>
-                                    Estudios universitarios en la Facultad de Contaduría y Administración.
-                                </p>
+                            <!-- Pestaña 2: Traducción y Distinciones (Rubro III, Rubro IV y Rubro V) -->
+                            <div id="panel-traduccion"
+                                 class="credentials-panel"
+                                 role="tabpanel"
+                                 aria-labelledby="tab-traduccion"
+                                 tabindex="0">
+                                <!-- Rubro III -->
+                                <article class="credential-row credential-row--gold reveal">
+                                    <div class="credential-heading">
+                                        <span class="credential-number" aria-hidden="true">III.</span>
+                                        <h3 class="credential-title">Formación en Traducción Literaria</h3>
+                                    </div>
 
-                                <p class="credential-text">
-                                    <strong>Formación en lengua hebrea | ENALLT-UNAM.</strong>
-                                    Estudios de lengua hebrea en la Escuela Nacional de Lenguas,
-                                    Lingüística y Traducción de la Universidad Nacional Autónoma de México.
-                                </p>
+                                    <div class="credential-content">
+                                        <p class="credential-subtitle">
+                                            Taller de Traducción Literaria | Skribalia: Escuela Global de Escritores en Línea.
+                                        </p>
 
-                                <div class="credential-footnote">
-                                    <p class="credential-text">
-                                        <strong>Formación complementaria internacional.</strong>
-                                        Estudios de poesía hebrea moderna e historia contemporánea de Israel mediante
-                                        los programas <em>Modern Hebrew Poetry</em> (<span class="hebrew-text" lang="he" dir="rtl">שירה עברית מודרנית</span>),
-                                        de la Universidad Hebrea de Jerusalén, y
-                                        <em>The History of Modern Israel – Part I: From an Idea to a State</em>,
-                                        de la Universidad de Tel Aviv, cursados a través de Coursera.
-                                    </p>
-                                </div>
-                            </div>
-                        </article>
+                                        <p class="credential-text">
+                                            Formación especializada en traducción literaria mediante un programa impartido por Lucrecia Orensanz,
+                                             traductora literaria,
+                                             y coordinado por Cristina Rascón, escritora, traductora y académica mexicana. 
+                                             Como parte de la experiencia formativa, se desarrollaron actividades de escritura, 
+                                             investigación y elaboración de notas de bitácora relacionadas con la literatura, la poesía y la traducción.
+                                        </p>
+                                    </div>
+                                </article>
 
-                        <!-- Rubro II -->
-                        <article class="credential-row credential-row--navy reveal">
-                            <div class="credential-heading">
-                                <span class="credential-number" aria-hidden="true">II.</span>
-                                <h3 class="credential-title">Formación en Pedagogía Digital</h3>
-                            </div>
+                                <!-- Rubro IV -->
+                                <article class="credential-row credential-row--terracotta reveal">
+                                    <div class="credential-heading">
+                                        <span class="credential-number" aria-hidden="true">IV.</span>
+                                        <h3 class="credential-title">Reconocimientos y Distinciones</h3>
+                                    </div>
 
-                            <div class="credential-content">
-                                <p class="credential-subtitle">
-                                    Programa de Formación de Becarios | Coordinación de Universidad Abierta, Innovación Educativa y Educación a Distancia (CUAIEED-UNAM).
-                                </p>
+                                    <div class="credential-content">
+                                        <p class="credential-subtitle">
+                                            Primer Lugar en Traducción Poética | Concurso Internacional 1×1 de Traducción de Poesía (categoría hebreo).
+                                        </p>
 
-                                <p class="credential-text">
-                                    Preparación docente en el marco del Programa de Formación
-                                    de Becarios de la CUAIEED-UNAM, con formación en educación
-                                    digital, enseñanza en línea e innovación educativa.
-                                </p>
+                                        <p class="credential-text">
+                                            Ganador del certamen por la traducción al español del poema
+                                            <em>«Canción de cuna»</em>, del poeta israelí Natán Alterman.
+                                            El concurso fue organizado por el Periódico de Poesía de la Dirección
+                                            de Literatura de la UNAM y el Círculo de Traductores, con la participación
+                                            de la Casa del Lago Juan José Arreola. La versión presentada fue seleccionada
+                                            entre las traducciones ganadoras de la categoría de hebreo, conforme al
+                                            proceso de evaluación especializada establecido en la convocatoria.
+                                        </p>
+                                        <!-- <p class="credential-link-row"><a href="https://URL-PERIODICO-DE-POESIA" class="credential-link" target="_blank" rel="noopener noreferrer">Leer «Canción de cuna» en Periódico de Poesía UNAM <span aria-hidden="true">&#8599;</span></a></p> -->
+                                    </div>
+                                </article>
 
-                                <p class="credential-text credential-text--list-intro">
-                                    Como parte de esta preparación, cursó los siguientes programas:
-                                </p>
+                                <!-- Rubro V -->
+                                <article class="credential-row credential-row--navy reveal">
+                                    <div class="credential-heading">
+                                        <span class="credential-number" aria-hidden="true">V.</span>
+                                        <h3 class="credential-title">Traducción Literaria y Publicaciones</h3>
+                                    </div>
 
-                                <ul class="editorial-list">
-                                    <li>
-                                        Diplomado: <em>Competencias Docentes para la Era Digital</em>.
-                                    </li>
-                                    <li>
-                                        Diplomado: <em>Alfabetizaciones Digitales para la Educación
-                                        en Ambientes Abiertos y a Distancia</em>.
-                                    </li>
-                                    <li>
-                                        Seminario: <em>Innovación para la Educación en Ambientes
-                                        Abiertos y a Distancia</em>.
-                                    </li>
-                                </ul>
-                            </div>
-                        </article>
+                                    <div class="credential-content">
+                                        <p class="credential-subtitle">
+                                            Traducción literaria publicada | ¡GOOOYA! – PUEDJS-UNAM.
+                                        </p>
 
-                        <!-- Rubro III -->
-                        <article class="credential-row credential-row--gold reveal">
-                            <div class="credential-heading">
-                                <span class="credential-number" aria-hidden="true">III.</span>
-                                <h3 class="credential-title">Formación en Traducción Literaria</h3>
-                            </div>
+                                        <p class="credential-text">
+                                            Traducción del hebreo al español del poema <em>«¿De qué manera?»</em>,
+                                            del poeta israelí Amir Or, publicada en el número 4 de
+                                            <em>¡GOOOYA!</em>, correspondiente al periodo enero-marzo de 2022,
+                                            con autorización expresa del autor.
+                                        </p>
+                                        <!-- <p class="credential-link-row"><a href="https://URL-REVISTA-GOOOYA" class="credential-link" target="_blank" rel="noopener noreferrer">Leer «¿De qué manera?» en la revista ¡GOOOYA! <span aria-hidden="true">&#8599;</span></a></p> -->
 
-                            <div class="credential-content">
-                                <p class="credential-subtitle">
-                                    Taller de Traducción Literaria | Skribalia: Escuela Global de Escritores en Línea.
-                                </p>
-
-                                <p class="credential-text">
-                                    Formación especializada en traducción literaria mediante un programa impartido por Lucrecia Orensanz,
-                                     traductora literaria,
-                                     y coordinado por Cristina Rascón, escritora, traductora y académica mexicana. 
-                                     Como parte de la experiencia formativa, se desarrollaron actividades de escritura, 
-                                     investigación y elaboración de notas de bitácora relacionadas con la literatura, la poesía y la traducción.
-                                </p>
-                            </div>
-                        </article>
-
-                        <!-- Rubro IV -->
-                        <article class="credential-row credential-row--terracotta reveal">
-                            <div class="credential-heading">
-                                <span class="credential-number" aria-hidden="true">IV.</span>
-                                <h3 class="credential-title">Reconocimientos y Distinciones</h3>
+                                        <p class="credential-text">
+                                            La colaboración forma parte de las actividades de difusión cultural y
+                                            literaria del Programa Universitario de Estudios sobre Democracia,
+                                            Justicia y Sociedad de la UNAM.
+                                        </p>
+                                    </div>
+                                </article>
                             </div>
 
-                            <div class="credential-content">
-                                <p class="credential-subtitle">
-                                    Primer Lugar en Traducción Poética | Concurso Internacional 1×1 de Traducción de Poesía (categoría hebreo).
-                                </p>
+                            <!-- Pestaña 3: Líneas de Investigación (Rubro VI) -->
+                            <div id="panel-investigacion"
+                                 class="credentials-panel"
+                                 role="tabpanel"
+                                 aria-labelledby="tab-investigacion"
+                                 tabindex="0">
+                                <!-- Rubro VI -->
+                                <article class="credential-row credential-row--gold reveal">
+                                    <div class="credential-heading">
+                                        <span class="credential-number" aria-hidden="true">VI.</span>
+                                        <h3 class="credential-title">Áreas de interés y desarrollo</h3>
+                                    </div>
 
-                                <p class="credential-text">
-                                    Ganador del certamen por la traducción al español del poema
-                                    <em>«Canción de cuna»</em>, del poeta israelí Natán Alterman.
-                                    El concurso fue organizado por el Periódico de Poesía de la Dirección
-                                    de Literatura de la UNAM y el Círculo de Traductores, con la participación
-                                    de la Casa del Lago Juan José Arreola. La versión presentada fue seleccionada
-                                    entre las traducciones ganadoras de la categoría de hebreo, conforme al
-                                    proceso de evaluación especializada establecido en la convocatoria.
-                                </p>
-                                <!-- <p class="credential-link-row"><a href="https://URL-PERIODICO-DE-POESIA" class="credential-link" target="_blank" rel="noopener noreferrer">Leer «Canción de cuna» en Periódico de Poesía UNAM <span aria-hidden="true">&#8599;</span></a></p> -->
+                                    <div class="credential-content">
+                                        <p class="credential-text">
+                                            Sus intereses académicos y literarios se concentran en el estudio del
+                                            hebreo moderno, la poesía hebrea contemporánea y la traducción literaria
+                                            del hebreo al español. Entre sus líneas de interés se encuentran la
+                                            traducción de poesía, la narrativa breve hebrea y la traducción audiovisual,
+                                            particularmente el subtitulaje.
+                                        </p>
+                                    </div>
+                                </article>
                             </div>
-                        </article>
-
-                        <!-- Rubro V -->
-                        <article class="credential-row credential-row--navy reveal">
-                            <div class="credential-heading">
-                                <span class="credential-number" aria-hidden="true">V.</span>
-                                <h3 class="credential-title">Traducción Literaria y Publicaciones</h3>
-                            </div>
-
-                            <div class="credential-content">
-                                <p class="credential-subtitle">
-                                    Traducción literaria publicada | ¡GOOOYA! – PUEDJS-UNAM.
-                                </p>
-
-                                <p class="credential-text">
-                                    Traducción del hebreo al español del poema <em>«¿De qué manera?»</em>,
-                                    del poeta israelí Amir Or, publicada en el número 4 de
-                                    <em>¡GOOOYA!</em>, correspondiente al periodo enero-marzo de 2022,
-                                    con autorización expresa del autor.
-                                </p>
-                                <!-- <p class="credential-link-row"><a href="https://URL-REVISTA-GOOOYA" class="credential-link" target="_blank" rel="noopener noreferrer">Leer «¿De qué manera?» en la revista ¡GOOOYA! <span aria-hidden="true">&#8599;</span></a></p> -->
-
-                                <p class="credential-text">
-                                    La colaboración forma parte de las actividades de difusión cultural y
-                                    literaria del Programa Universitario de Estudios sobre Democracia,
-                                    Justicia y Sociedad de la UNAM.
-                                </p>
-                            </div>
-                        </article>
-
-                        <!-- Rubro VI -->
-                        <article class="credential-row credential-row--gold reveal">
-                            <div class="credential-heading">
-                                <span class="credential-number" aria-hidden="true">VI.</span>
-                                <h3 class="credential-title">Áreas de interés y desarrollo</h3>
-                            </div>
-
-                            <div class="credential-content">
-                                <p class="credential-text">
-                                    Sus intereses académicos y literarios se concentran en el estudio del
-                                    hebreo moderno, la poesía hebrea contemporánea y la traducción literaria
-                                    del hebreo al español. Entre sus líneas de interés se encuentran la
-                                    traducción de poesía, la narrativa breve hebrea y la traducción audiovisual,
-                                    particularmente el subtitulaje.
-                                </p>
-                            </div>
-                        </article>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -811,6 +872,6 @@
     </footer>
 
     <!-- Script local -->
-    <script src="assets/js/main.js"></script>
+    <script src="assets/js/main.js" defer></script>
 </body>
 </html>

@@ -945,9 +945,24 @@ html.js-reveal .reveal.delay-2 { transition-delay: 160ms; }
     color: var(--slate-dark);
 }
 
-.course-accordion {
+.course-quick-meta {
     margin-top: auto;
-    padding-top: 1.05rem;
+    padding-top: 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.83rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--slate);
+}
+
+.course-quick-meta strong {
+    color: var(--navy);
+    font-weight: 600;
+}
+
+.course-accordion {
+    margin-top: 0.65rem;
+    padding-top: 0;
 }
 
 .accordion-trigger {
@@ -1373,10 +1388,145 @@ html.js-accordion .accordion-panel.is-open {
     border-bottom: 1px solid var(--line);
 }
 
+.credentials-tabs {
+    max-width: 66rem;
+    margin-inline: auto;
+}
+
+.credentials-tablist {
+    display: none;
+}
+
+html.js-tabs .credentials-tablist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
+    border-bottom: 1px solid var(--line-strong);
+}
+
+.credentials-tab {
+    appearance: none;
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    padding: 0.85rem 1.25rem;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: var(--radius) var(--radius) 0 0;
+    font-family: var(--font-serif);
+    font-size: 1.16rem;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--slate);
+    cursor: pointer;
+    transition: color 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.credentials-tab-range {
+    font-family: var(--font-serif);
+    font-size: 0.86rem;
+    letter-spacing: 0.04em;
+    color: var(--gold-text);
+    margin-left: 0.55rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.credentials-tab::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2.5px;
+    background-color: transparent;
+    transition: background-color 0.22s ease;
+}
+
+.credentials-tab:hover {
+    color: var(--navy);
+    background-color: rgba(255, 255, 255, 0.48);
+}
+
+.credentials-tab[aria-selected="true"] {
+    color: var(--navy);
+    background-color: rgba(255, 255, 255, 0.78);
+    border-color: var(--line);
+}
+
+.credentials-tab[aria-selected="true"]::after {
+    background-color: var(--terracotta);
+}
+
 .credentials-rows {
     max-width: 66rem;
     margin-inline: auto;
     border-top: 1px solid var(--line-strong);
+}
+
+html.js-tabs .credentials-rows {
+    border-top: none;
+}
+
+html.js-tabs .credentials-panel[hidden] {
+    display: none;
+}
+
+html.js-tabs .credentials-panel.is-active {
+    animation: credentialsPanelIn 0.28s var(--ease-editorial);
+}
+
+.credentials-panel:focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 6px;
+    border-radius: var(--radius);
+}
+
+@keyframes credentialsPanelIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 639px) {
+    html.js-tabs .credentials-tablist {
+        flex-direction: column;
+        gap: 0.4rem;
+        padding-bottom: 0.85rem;
+        border-bottom: 1px solid var(--line-strong);
+    }
+
+    .credentials-tab {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        width: 100%;
+        text-align: left;
+        padding: 0.78rem 1rem;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .credentials-tab::after {
+        inset-inline: auto;
+        inset-block: 0;
+        left: 0;
+        bottom: 0;
+        width: 3px;
+        height: auto;
+        border-radius: var(--radius) 0 0 var(--radius);
+    }
+
+    .credentials-tab[aria-selected="true"] {
+        background-color: var(--surface);
+        border-color: var(--line-strong);
+    }
 }
 
 .credential-row {
@@ -1889,6 +2039,14 @@ html.js-accordion .accordion-panel.is-open {
 
 .back-to-top:hover .back-to-top-icon {
     transform: translateY(-1px);
+}
+
+@media (max-width: 639px) {
+    .back-to-top {
+        --btt-gap: 0.85rem;
+        width: 38px;
+        height: 38px;
+    }
 }
 
 @media (min-width: 768px) {

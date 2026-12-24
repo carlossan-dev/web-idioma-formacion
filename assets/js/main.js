@@ -83,11 +83,12 @@
     // 4. Revelado progresivo seguro
     var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var revealEls = document.querySelectorAll('.reveal');
+    var revealObserver = null;
 
     if (!prefersReduced && 'IntersectionObserver' in window && revealEls.length) {
         document.documentElement.classList.add('js-reveal');
 
-        var observer = new IntersectionObserver(function (entries, obs) {
+        revealObserver = new IntersectionObserver(function (entries, obs) {
             entries.forEach(function (entry) {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('is-visible');
@@ -104,7 +105,7 @@
             if (rect.top < window.innerHeight * 0.96) {
                 el.classList.add('is-visible');
             } else {
-                observer.observe(el);
+                revealObserver.observe(el);
             }
         });
     }
@@ -175,23 +176,166 @@
         }
     }
 
+    // 6. Pestañas accesibles en Trayectoria (WAI-ARIA APG + mejora progresiva)
+    var tabContainers = document.querySelectorAll('[data-tabs]');
+    if (tabContainers.length) {
+        document.documentElement.classList.add('js-tabs');
+
+        tabContainers.forEach(function (container) {
+            var tabs = Array.prototype.slice.call(container.querySelectorAll('[role="tab"]'));
+            if (!tabs.length) return;
+
+            function activateTab(targetTab, moveFocus, updateLayout) {
+                var activePanel = null;
+
+                tabs.forEach(function (tab) {
+                    var isSelected = tab === targetTab;
+                    var panelId = tab.getAttribute('aria-controls');
+                    var panel = panelId ? document.getElementById(panelId) : null;
+
+                    tab.setAttribute('aria-selected', String(isSelected));
+                    tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+                    tab.classList.toggle('is-active', isSelected);
+
+                    if (panel) {
+                        panel.hidden = !isSelected;
+                        panel.classList.toggle('is-active', isSelected);
+
+                        if (isSelected) {
+                            activePanel = panel;
+                            var pendingReveals = panel.querySelectorAll('.reveal:not(.is-visible)');
+                            pendingReveals.forEach(function (el) {
+                                el.classList.add('is-visible');
+                                if (revealObserver) {
+                                    revealObserver.unobserve(el);
+                                }
+                            });
+                        }
+                    }
+                });
+
+                if (moveFocus) {
+                    targetTab.focus();
+                }
+
+                if (updateLayout) {
+                    onScroll();
+
+                    if (activePanel) {
+                        var panelRect = activePanel.getBoundingClientRect();
+                        var shouldScrollToPanel = window.innerWidth < 640 || panelRect.top > window.innerHeight * 0.75;
+
+                        if (shouldScrollToPanel) {
+                            var navHeight = nav ? nav.getBoundingClientRect().height : 72;
+                            var targetTop = Math.max(0, Math.round(panelRect.top + (window.scrollY || window.pageYOffset) - navHeight - 16));
+
+                            window.scrollTo({
+                                top: targetTop,
+                                behavior: prefersReduced ? 'auto' : 'smooth'
+                            });
+                        }
+                    }
+                }
+            }
+
+            var initialTab = tabs.find(function (tab) {
+                return tab.getAttribute('aria-selected') === 'true';
+            }) || tabs[0];
+
+            activateTab(initialTab, false, false);
+
+            tabs.forEach(function (tab, index) {
+                tab.addEventListener('click', function () {
+                    activateTab(tab, false, true);
+                });
+
+                tab.addEventListener('keydown', function (event) {
+                    var nextIndex = null;
+
+                    switch (event.key) {
+                        case 'ArrowRight':
+                            nextIndex = (index + 1) % tabs.length;
+                            break;
+                        case 'ArrowLeft':
+                            nextIndex = (index - 1 + tabs.length) % tabs.length;
+                            break;
+                        case 'Home':
+                            nextIndex = 0;
+                            break;
+                        case 'End':
+                            nextIndex = tabs.length - 1;
+                            break;
+                        default:
+                            return;
+                    }
+
+                    event.preventDefault();
+                    activateTab(tabs[nextIndex], true, true);
+                });
+            });
+        });
+    }
+
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('load', onScroll);
     onScroll();
 
-    // 6. Enlace directo de WhatsApp con contexto según el curso seleccionado
+    // 7. Enlace directo de WhatsApp con contexto según el curso seleccionado y UX móvil
     var whatsappChannel = document.getElementById('whatsapp-channel');
     var whatsappLink = document.getElementById('whatsapp-link');
     var whatsappContext = document.getElementById('whatsapp-context');
     var whatsappContextText = document.getElementById('whatsapp-context-text');
     var whatsappReset = document.getElementById('whatsapp-reset');
     var courseLinks = document.querySelectorAll('.course-link[data-course]');
+    var mobileContactTriggers = document.querySelectorAll('.mobile-link[href="#contacto"], .hero-actions a[href="#contacto"]');
     var defaultWhatsAppHref = whatsappLink ? whatsappLink.getAttribute('href') : '';
     var highlightTimer = null;
 
+    function getDocumentTop(el) {
+        var top = 0;
+        var current = el;
+        while (current) {
+            top += current.offsetTop + (current.offsetParent ? current.offsetParent.clientTop : 0);
+            current = current.offsetParent;
+        }
+        return top;
+    }
+
+    function scrollToWhatsAppOnMobile(event) {
+        if (window.innerWidth >= 900 || !whatsappChannel) return false;
+
+        event.preventDefault();
+
+        var navHeight = nav ? nav.getBoundingClientRect().height : 72;
+        var targetTop = Math.max(0, Math.round(getDocumentTop(whatsappChannel) - navHeight - 16));
+
+        window.scrollTo({
+            top: targetTop,
+            behavior: prefersReduced ? 'auto' : 'smooth'
+        });
+
+        if (window.history && typeof window.history.replaceState === 'function') {
+            try {
+                window.history.replaceState(null, '', '#contacto');
+            } catch (err) {
+                // Ignorar restricciones de replaceState en esquemas locales (file://)
+            }
+        }
+
+        return true;
+    }
+
+    if (mobileContactTriggers.length) {
+        mobileContactTriggers.forEach(function (trigger) {
+            trigger.addEventListener('click', function (event) {
+                scrollToWhatsAppOnMobile(event);
+            });
+        });
+    }
+
     if (whatsappLink && courseLinks.length) {
         courseLinks.forEach(function (link) {
-            link.addEventListener('click', function () {
+            link.addEventListener('click', function (event) {
                 var courseName = link.getAttribute('data-course');
                 if (!courseName) return;
 
@@ -203,6 +347,8 @@
                     whatsappContext.hidden = false;
                 }
 
+                var isMobileStacked = scrollToWhatsAppOnMobile(event);
+
                 if (whatsappChannel && !prefersReduced) {
                     whatsappChannel.classList.remove('is-highlighted');
                     void whatsappChannel.offsetWidth;
@@ -210,7 +356,7 @@
                     clearTimeout(highlightTimer);
                     highlightTimer = setTimeout(function () {
                         whatsappChannel.classList.remove('is-highlighted');
-                    }, 1800);
+                    }, isMobileStacked ? 2400 : 1800);
                 }
             });
         });
