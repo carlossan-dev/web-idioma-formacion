@@ -451,17 +451,6 @@ html.js-reveal .reveal.delay-2 { transition-delay: 160ms; }
     box-shadow: 0 10px 24px -12px rgba(147, 68, 48, 0.55);
 }
 
-.btn-ghost-light {
-    background-color: rgba(247, 245, 240, 0.08);
-    border-color: rgba(247, 245, 240, 0.82);
-    color: var(--ivory);
-}
-
-.btn-ghost-light:hover {
-    background-color: var(--ivory);
-    border-color: var(--ivory);
-    color: var(--navy);
-}
 
 @media (min-width: 520px) {
     .btn {
@@ -549,6 +538,12 @@ html.js-reveal .reveal.delay-2 { transition-delay: 160ms; }
     display: flex;
     flex-wrap: wrap;
     gap: 0.7rem;
+}
+@media (max-width: 519px) {
+    .hero-actions .btn {
+        padding: 0.72rem 1.25rem;
+        font-size: 0.9rem;
+    }
 }
 
 .hero-bottom-bar {
