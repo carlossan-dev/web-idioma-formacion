@@ -9,7 +9,7 @@
 
 <br>
 
-[**Visitar Sitio en Vivo →**](https://carlossan-dev.github.io/web-idioma-formacion/) &nbsp;·&nbsp; [**Semblanza Académica →**](https://carlossan-dev.github.io/web-idioma-formacion/trayectoria)
+[**Visitar Sitio en Vivo →**](https://carlossan-dev.github.io/web-idioma-formacion) &nbsp;·&nbsp; [**Semblanza Académica →**](https://carlossan-dev.github.io/web-idioma-formacion/trayectoria)
 
 <br>
 
@@ -35,7 +35,7 @@ web-idioma-formacion/
 ├── trayectoria.html            # Subpágina dedicada: Semblanza académica íntegra (I–VI) y Filosofía docente
 ├── sitemap.xml                 # Mapa XML oficial para rastreo e indexación en motores de búsqueda
 ├── robots.txt                  # Protocolo de directivas para rastreadores web (Googlebot / Bingbot)
-├── README.md                   # Memoria descriptiva del repositorio
+├── README.md                   # Memoria descriptiva y aviso de propiedad intelectual del repositorio
 └── assets/
     ├── css/
     │   └── styles.css          # Sistema de diseño editorial, tokens cromáticos y texturas SVG procedurales
@@ -67,6 +67,16 @@ web-idioma-formacion/
 | **Color Estructural** | `#10243A` (`--navy`) | Autoridad académica y contraste institucional |
 | **Lienzo Editorial** | `#F7F5F0` (`--ivory`) | Papel marfil con grano procedural SVG en línea |
 | **Acentos Cromáticos** | `#B65A43` (`--terracotta`) · `#B99A68` (`--gold`) | Llamados a la acción y filetes ornamentales |
+
+---
+
+## V. Propiedad Intelectual y Derechos de Autor
+
+**© 2026 Carlos Sánchez Mora. Todos los derechos reservados.**
+
+1. **Contenidos Académicos y Obra Literaria:** Todos los textos originales, programas de estudio, descripciones de cursos (Niveles A1–B1 y Taller de Yiddish), semblanza curricular, traducciones literarias referenciadas e identidad editorial contenidos en este sitio web son propiedad intelectual exclusiva de **Carlos Sánchez Mora**, protegidos por la Ley Federal del Derecho de Autor (México) y los tratados internacionales aplicables. Queda estrictamente prohibida su reproducción total o parcial, distribución, adaptación o uso con fines comerciales o docentes por terceros sin autorización previa y por escrito del autor.
+2. **Código Fuente y Arquitectura de Interfaz:** El código fuente (`HTML5`, `CSS3` y `JavaScript`) se publica en este repositorio únicamente con fines de transparencia técnica, auditoría de accesibilidad y despliegue en **GitHub Pages**. Su visualización pública no otorga licencia alguna para clonar, redistribuir ni comercializar la identidad visual ni la marca académica del titular.
+3. **Recursos Gráficos de Terceros:** Las fotografías ambientales utilizadas en la portada y la sección metodológica pertenecen a sus respectivos autores bajo licencia libre de **Pexels**, con atribución explícita en el código fuente y en la interfaz del sitio.
 
 ---
 
