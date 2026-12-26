@@ -273,4 +273,56 @@
             });
         }
     }
+    // 7. Transición suave entre documentos (respaldo universal para navegadores sin @view-transition)
+    var supportsCrossDocViewTransitions = 'onpagereveal' in window && window.location.protocol !== 'file:';
+    var isNavigating = false;
+
+    window.addEventListener('pageshow', function (event) {
+        isNavigating = false;
+        if (event.persisted || document.body.classList.contains('is-leaving')) {
+            document.body.classList.remove('is-leaving');
+        }
+    });
+
+    if (!prefersReduced && !supportsCrossDocViewTransitions) {
+        var pageLinks = document.querySelectorAll('a[href="trayectoria.html"], a[href^="index.html"], a[href$=".html"], a[href*=".html#"]');
+
+        pageLinks.forEach(function (link) {
+            link.addEventListener('click', function (event) {
+                if (
+                    event.defaultPrevented ||
+                    event.button !== 0 ||
+                    event.metaKey ||
+                    event.ctrlKey ||
+                    event.shiftKey ||
+                    event.altKey ||
+                    link.hasAttribute('download') ||
+                    (link.target && link.target.toLowerCase() !== '_self')
+                ) {
+                    return;
+                }
+
+                var targetUrl;
+                try {
+                    targetUrl = new URL(link.href, window.location.href);
+                } catch (err) {
+                    return;
+                }
+
+                // Ignorar enlaces externos o que apunten al mismo documento HTML actual
+                if (targetUrl.origin !== window.location.origin || targetUrl.pathname === window.location.pathname) {
+                    return;
+                }
+
+                event.preventDefault();
+                if (isNavigating) return;
+                isNavigating = true;
+
+                document.body.classList.add('is-leaving');
+                window.setTimeout(function () {
+                    window.location.href = targetUrl.href;
+                }, 240);
+            });
+        });
+    }
 })();
